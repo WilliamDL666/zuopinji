@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.10",
+    "three": "^0.180.0"
+  },
+  "name": "xiaolin-studio-10",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "site": "npm run build && node -e \"require('node:fs').copyFileSync('dist/index.html','index.html')\""
+  }
+}

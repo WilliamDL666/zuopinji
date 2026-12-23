@@ -1,0 +1,5 @@
+index.html -text linguist-generated=true
+*.webp binary
+*.jpg binary
+*.pdf binary
+*.preview binary

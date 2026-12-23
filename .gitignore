@@ -1,0 +1,15 @@
+node_modules/
+dist/
+tmp/
+.env
+.env.*
+*.log
+*.zip
+*.pdf
+!assets/Xiaolin-CV.pdf
+speaker.json
+private/
+checks/*.jpg
+checks/*.png
+.DS_Store
+Thumbs.db

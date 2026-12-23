@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1016">
+<meta name="description" content="温东霖的游戏策划作品集。厦门玩具城市、美食卡通 FPS、AI 私人管家与实习经历。">
+<title>温东霖　/　游戏策划作品集</title>
+<style>/*KITCSS*/</style>
+<style>/*LOCALCSS*/</style>
+</head>
+<body class="presenting">
+<section id="talk" aria-label="温东霖的自我介绍"></section>
+<main id="app" data-mode="roam">
+ <div id="stage">
+  <img id="still" draggable="false" alt="小霖的海景工作室">
+  <canvas tabindex="0" id="view" hidden aria-label="第一人称 3D 空间。拖动视角，W A S D 移动，点击物品或按 E 互动。"></canvas>
+  <div id="fallback" hidden></div>
+  <div id="vignette"></div>
+  <div id="markers"></div>
+ </div>
+ <header id="top">
+  <button id="brand" data-a="home" aria-label="返回工作室全景">
+   <svg width="54" height="43" viewBox="0 0 54 43" fill="none" aria-hidden="true">
+    <path d="M5 19l8-12h11L15 19m35 0L42 7h-9l7 12" stroke="currentColor" stroke-width="3.7" stroke-linejoin="bevel"/>
+    <path d="M4 18h19l-1 11-4 4H9l-4-4L4 18zm27 0h19l-1 11-4 4H35l-3-4-1-11zM22 22h10" stroke="currentColor" stroke-linejoin="round" stroke-width="3.8"/>
+    <path d="M11 27l4-5m22 5 4-5" stroke="#73f2ff" stroke-width="3"/>
+   </svg>
+   <span><strong>温东霖 <i>STUDIO 10</i></strong><small>Game AI　关卡　战斗</small></span>
+  </button>
+  <nav aria-label="个人资料">
+   <button data-a="list"><svg viewBox="0 0 20 20"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg>作品集 <b class="count">05</b></button>
+   <button data-a="talk" id="resumeTalk" title="返回讲解 T">返回讲解</button>
+   <button id="cv" data-a="resume">查看简历 <svg viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></button>
+   <button id="settings" data-a="settings" aria-label="显示与操作设置"><svg viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="7" r="2.1"/><circle cx="15" cy="17" r="2.1"/></svg></button>
+  </nav>
+ </header>
+ <footer id="dock">
+  <div id="info"><div class="index"><i></i><span id="section">01 / 08</span><span id="viewkind">自由漫游</span></div>
+  <div id="viewname">工作室全景</div><p id="tips">WASD 移动　拖动环视　E 互动</p></div>
+  <div id="routebar">
+   <nav id="views" aria-label="走到房间各处"></nav>
+   <button data-a="abort" id="abort">停止行走</button>
+  </div>
+  <div id="switch">
+    <button id="toggle" data-a="toggle"></button>
+    <button id="hide" data-a="tags" aria-label="切换物品标记"></button>
+  </div>
+ </footer>
+ <div id="arrows" aria-label="按住方向键移动">
+  <button data-step="w" aria-label="向前走"><span>W</span></button>
+  <button data-step="a" aria-label="向左走"><span>A</span></button>
+  <button data-step="s" aria-label="向后退"><span>S</span></button>
+  <button data-step="d" aria-label="向右走"><span>D</span></button>
+ </div>
+ <div id="pad" hidden><button id="walk" aria-label="摇杆移动"><i></i></button></div>
+ <div id="camTools"><button data-a="lock" id="lock" title="F 键开启鼠标环视">鼠标环视 <b>F</b></button><button data-a="shutter" id="snap" title="P 键拍照" aria-label="拍照"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-2h6l2 2h4v14H3z"/><circle cx="12" cy="13" r="4"/></svg></button></div>
+ <button id="use" data-a="use" hidden></button>
+ <section id="viewer" hidden>
+  <button data-a="back3" class="action">←　放回原处</button>
+  <div class="viewer-title"><small>STUDIO 10　 /　 OBJECT</small><h3 id="object-name"></h3><p>拖动旋转 · 滚轮缩放</p></div>
+  <div class="zoom"><button data-a="closer" aria-label="放大">＋</button><button data-a="away" aria-label="缩小">－</button></div>
+ </section>
+ <div id="game" hidden>
+  <header><button data-a="quit">←　回到房间</button><div><span id="game-name"></span><b>试玩原型</b></div><button id="rules" data-a="rules">玩法</button></header>
+  <div id="stats"></div>
+  <section id="actions" aria-label="游戏操作"></section>
+ </div>
+ <div id="notice" role="status" hidden></div>
+ <div id="loading" role="status"><span>小霖　/　STUDIO 10</span><div>正在打开海景工作室</div><i></i></div>
+</main>
+<dialog id="panel" aria-labelledby="title">
+ <div class="handle"><button id="prev" aria-label="返回上一步" data-a="prev">←</button><span id="flag"></span>
+ <button id="close" aria-label="关闭面板" data-a="close"><svg viewBox="0 0 20 20"><path d="M4 4 16 16M4 16 16 4"/></svg></button></div>
+ <div id="paper"></div>
+</dialog>
+<noscript>请在浏览器中启用 JavaScript，打开小霖的 3D 作品集。</noscript>
+<script>/*PICTURES*/</script><script>/*RESUME*/</script>
+<script>/*KITJS*/</script><script>/*LOCALJS*/</script>
+</body>
+</html>
